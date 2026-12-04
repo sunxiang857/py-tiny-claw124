@@ -1,0 +1,6 @@
+[student_id] 2508001
+[lab] 实验一：Python 基础
+[run] 2026-11-02 09:14
+[status] PASS
+[detail] 5 个测试用例全部通过，耗时 0.42s
+[comment] 无异常，代码结构清晰

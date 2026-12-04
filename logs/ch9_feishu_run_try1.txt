@@ -1,0 +1,6 @@
+2026/12/01 10:31:29 📂 工作目录：D:\work\python\yuan\py-tiny-claw-\py-tiny-claw\workspace
+2026/12/01 10:31:29 🤖 模型：deepseek-chat（DeepSeek / OpenAI 兼容协议）
+2026/12/01 10:31:39 🚀 py-tiny-claw-all 飞书机器人已启动，正在通过长连接接收事件...
+[Lark] [2026-12-01 10:31:40,185] [INFO] connected to wss://msg-frontier.feishu.cn/ws/v2?fpid=493&aid=552564&device_id=7714157663924063164&access_key=5bb99c2dd387dfed1a5ded0c1b1b4fc7&service_id=33554678&ticket=80c5eda1-3abe-45df-9d7d-f6f94fe2d19e [conn_id=7714157663924063164]
+2026/12/01 10:31:40 connected to wss://msg-frontier.feishu.cn/ws/v2?fpid=493&aid=552564&device_id=7714157663924063164&access_key=5bb99c2dd387dfed1a5ded0c1b1b4fc7&service_id=33554678&ticket=80c5eda1-3abe-45df-9d7d-f6f94fe2d19e [conn_id=7714157663924063164]
+2026/12/01 10:56:56 [Feishu] 忽略非文本消息: post

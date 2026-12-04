@@ -1,0 +1,6 @@
+[student_id] 2508003
+[lab] 实验一：Python 基础
+[run] 2026-11-02 10:05
+[status] PASS
+[detail] 5 个测试用例全部通过，耗时 0.51s
+[comment] 命名规范，注释完整

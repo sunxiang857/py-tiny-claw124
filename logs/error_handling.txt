@@ -1,0 +1,14 @@
+=== Registry 异常兜底验证（4 个用例）===
+① 读取不存在的文件 | read_file({'path': 'no_such_file.log'})
+   is_error = True
+   回传给模型的 output = Error executing read_file: RuntimeError: 读取文件失败，请确认路径是否正确: [Errno 2] No such file or directory: 'D:\\work\\python\\yuan\\py-tiny-claw-期中作业\\py-tiny-claw\\workspace\\no_such_file.log'
+② edit_file 找不到 old_text | edit_file({'path': 'config.ini', 'old_text': '这段文本根本不存在', 'new_text': 'x'})
+   is_error = True
+   回传给模型的 output = Error executing edit_file: RuntimeError: 在文件中未找到 old_text，请检查内容和缩进
+③ 正常命令作对照 | bash({'command': 'echo tiny-claw-ok'})
+   is_error = False
+   回传给模型的 output = tiny-claw-ok
+④ 调用未注册的工具 | not_a_tool({'x': 1})
+   is_error = True
+   回传给模型的 output = Error: 系统中不存在名为 'not_a_tool' 的工具。可用工具：['read_file', 'write_file', 'edit_file', 'bash']
+=== 结论：Registry 全程未抛出异常，引擎可继续把错误交给模型自纠错 ===

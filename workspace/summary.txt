@@ -1,0 +1,33 @@
+===== 实验一：Python 基础 —— 评测汇总（共 3 份记录） =====
+汇总时间来源：a.txt、b.txt、c.txt
+
+----- [1] 来源 a.txt -----
+[student_id] 2508001
+[lab] 实验一：Python 基础
+[run] 2026-11-02 09:14
+[status] PASS
+[detail] 5 个测试用例全部通过，耗时 0.42s
+[comment] 无异常，代码结构清晰
+
+----- [2] 来源 b.txt -----
+[student_id] 2508002
+[lab] 实验一：Python 基础
+[run] 2026-11-02 09:31
+[status] FAIL
+[detail] 测试用例 3 失败：ZeroDivisionError at line 17
+[comment] 需补做分母为 0 的边界判断后重新提交
+
+----- [3] 来源 c.txt -----
+[student_id] 2508003
+[lab] 实验一：Python 基础
+[run] 2026-11-02 10:05
+[status] PASS
+[detail] 5 个测试用例全部通过，耗时 0.51s
+[comment] 命名规范，注释完整
+
+===== 统计 =====
+总记录数：3
+PASS：2（2508001、2508003）
+FAIL：1（2508002）
+及格率：2/3 ≈ 66.7%
+需跟进：2508002 —— ZeroDivisionError（line 17），需补边界判断后重新提交

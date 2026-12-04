@@ -1,0 +1,8 @@
+# 第 9 章依赖
+# 核心引擎与前几章一致：零第三方依赖（urllib / json / concurrent.futures 都是标准库）。
+#
+# 飞书集成需要官方 Python SDK —— internal/feishu/bot.py 里的 FeishuBot / FeishuReporter 基于它。
+# 只跑终端模式（RUN_MODE = "terminal"）时可以不装。
+lark-oapi>=1.4.0
+
+# 若自行换回旧版 openai SDK 实现，才需要：pip install "openai>=1.30.0"

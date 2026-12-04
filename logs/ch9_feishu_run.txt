@@ -1,0 +1,7 @@
+2026/12/04 08:21:18 📂 工作目录：D:\work\python\yuan\py-tiny-claw-\py-tiny-claw\workspace
+2026/12/04 08:21:18 🤖 模型：deepseek-chat（DeepSeek / OpenAI 兼容协议）
+2026/12/04 08:21:31 🚀 py-tiny-claw-all 飞书机器人已启动，正在通过长连接接收事件...
+[Lark] [2026-12-04 08:21:31,923] [INFO] connected to wss://msg-frontier.feishu.cn/ws/v2?fpid=493&aid=552564&device_id=7715237376666635508&access_key=cf84af6d15847c8636ddf62724dff5ab&service_id=33554678&ticket=da06e9eb-678b-408d-bac0-c6c62ad631f0 [conn_id=7715237376666635508]
+2026/12/04 08:21:31 connected to wss://msg-frontier.feishu.cn/ws/v2?fpid=493&aid=552564&device_id=7715237376666635508&access_key=cf84af6d15847c8636ddf62724dff5ab&service_id=33554678&ticket=da06e9eb-678b-408d-bac0-c6c62ad631f0 [conn_id=7715237376666635508]
+2026/12/04 08:23:19 [Feishu] 收到会话 oc_786769d684467c70f632bce4e53675b7 消息: 帮我看一下当前工作目录下的 README.md 里面写了什么？
+2026/12/04 08:24:07 [Feishu] 收到会话 oc_786769d684467c70f632bce4e53675b7 消息: 帮我用 bash 查一下当前机器的内网 IP 地址是多少？

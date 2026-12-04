@@ -1,0 +1,173 @@
+======================== 运行一：并发读取 + 写文件 ========================
+TinyClaw 启动 | 工作目录：D:\work\python\yuan\py-tiny-claw-期中作业\py-tiny-claw\workspace
+[Registry] 挂载工具 read_file   -> 只读 / 可并发
+[Registry] 挂载工具 write_file  -> 涉写 / 须串行
+[Registry] 挂载工具 edit_file   -> 涉写 / 须串行
+[Registry] 挂载工具 bash        -> 涉写 / 须串行
+[Provider] 已指定 --demo，使用离线剧本回放
+[Provider] 命中离线剧本：summary
+========== 新任务开始 ==========
+👤 用户：读取 a.txt、b.txt、c.txt，把内容汇总后写进 summary.txt
+---------- Phase 1 慢思考 / 规划（available_tools=None）----------
+[计划]
+① 需要读取 a.txt、b.txt、c.txt 三份学生运行日志；需要写入 summary.txt。
+② 顺序：先读三份日志 → 拿到全部内容后再汇总写入 → 最后向助教汇报。写入依赖读取结果，两步有依赖，必须分两轮。
+③ 三个 read_file 彼此独立，可以在同一轮一起发出，由引擎并发执行；write_file 涉及写，必须单独一轮串行执行。
+④ 风险：若某个文件不存在会收到错误信息，应换路径重试；绝不能凭空猜测文件内容。汇总内容必须逐字来自工具返回值。
+---------- Phase 2 ReAct 循环（思考 → 行动 → 观察）----------
+========== Turn 1 ==========
+[思考] [思考] 三份日志互不依赖，按计划我在同一轮一次性发出 3 个 read_file 调用，交给调度器并发执行以节省时间。
+[行动] 模型请求 3 个工具调用
+[Scheduler] 本轮 3 个调用（只读 3 / 涉写 0）=> 判定【并发】
+            1) read_file  [只读] args={'path': 'a.txt'}
+            2) read_file  [只读] args={'path': 'b.txt'}
+            3) read_file  [只读] args={'path': 'c.txt'}
+[Scheduler] 全是只读操作，启动 ThreadPoolExecutor(max_workers=3)
+[Scheduler] 并发完成：实际 0.303s，若逐个执行约需 0.906s
+[观察] call_summary_s2_1 -> [student_id] 2508001
+[lab] 实验一：Python 基础
+[run] 2026-11-02 09:14
+[status] PASS
+[detail] 5 个测试用例全部通过，耗时 0.42s
+[comment] 无异常，代码结构清晰
+
+[观察] call_summary_s2_2 -> [student_id] 2508002
+[lab] 实验一：Python 基础
+[run] 2026-11-02 09:31
+[status] FAIL
+[detail] 测试用例 3 失败：ZeroDivisionError at line 17
+[comment] 需补做分母为 0 的边界判断后重新提交
+
+[观察] call_summary_s2_3 -> [student_id] 2508003
+[lab] 实验一：Python 基础
+[run] 2026-11-02 10:05
+[status] PASS
+[detail] 5 个测试用例全部通过，耗时 0.51s
+[comment] 命名规范，注释完整
+
+========== Turn 2 ==========
+[思考] [思考] 三份日志已全部读回，现在依据真实返回值生成汇总，写入 workspace/summary.txt。写操作必须串行，本轮只发这一个调用。
+[行动] 模型请求 1 个工具调用
+[Scheduler] 本轮 1 个调用（只读 0 / 涉写 1）=> 判定【串行】
+            1) write_file [涉写] args={'path': 'summary.txt', 'content': '《实验一 · 学生运行日志汇总》\n生成者：TinyClaw（同一轮并发读取 a.txt / b.txt / c.txt 后自动汇总）\n=============== ...(参数过长，日志中省略)
+[Scheduler] 检测到写操作，按模型给出的顺序逐个执行（禁止并发）
+[Scheduler] 串行完成：耗时 0.001s
+[观察] call_summary_s3_1 -> 成功将内容写入到文件: summary.txt
+========== Turn 3 ==========
+[最终回答] 已完成：a.txt、b.txt、c.txt 由同一轮的 3 个只读调用并发读取，汇总结果已写入 workspace/summary.txt；汇总内容全部来自工具返回的真实文本，未做任何推测。并发轮与串行轮的耗时对比见上方 [Scheduler] 日志。
+[Engine] 模型未再请求工具，任务完成。
+
+
+======================== 运行二：配置修改与脚本校验 ========================
+TinyClaw 启动 | 工作目录：D:\work\python\yuan\py-tiny-claw-期中作业\py-tiny-claw\workspace
+[Registry] 挂载工具 read_file   -> 只读 / 可并发
+[Registry] 挂载工具 write_file  -> 涉写 / 须串行
+[Registry] 挂载工具 edit_file   -> 涉写 / 须串行
+[Registry] 挂载工具 bash        -> 涉写 / 须串行
+[Provider] 已指定 --demo，使用离线剧本回放
+[Provider] 命中离线剧本：config
+========== 新任务开始 ==========
+👤 用户：把 config.ini 里的 debug 改成 false，然后运行 check.py 确认配置生效
+---------- Phase 1 慢思考 / 规划（available_tools=None）----------
+[计划]
+① 需要读取 config.ini 与 check.py；需要修改 config.ini。
+② 顺序：先并发读两个文件看清现状 → 用 edit_file 把 debug = true 改成 debug = false → 运行 check.py 验证 → 汇报。
+③ 两个 read_file 相互独立，可同一轮并发；后续 edit_file 与 bash 都是写操作，必须各自单独一轮、按顺序串行。
+④ 风险：edit_file 的 old_text 必须与原文件完全一致才能唯一命中；bash 失败时读错误信息并改用只读方式核对，不要重复撞墙。
+---------- Phase 2 ReAct 循环（思考 → 行动 → 观察）----------
+========== Turn 1 ==========
+[思考] [思考] 先看清现状：config.ini 和 check.py 互不依赖，同一轮并发读取这两个文件。
+[行动] 模型请求 2 个工具调用
+[Scheduler] 本轮 2 个调用（只读 2 / 涉写 0）=> 判定【并发】
+            1) read_file  [只读] args={'path': 'config.ini'}
+            2) read_file  [只读] args={'path': 'check.py'}
+[Scheduler] 全是只读操作，启动 ThreadPoolExecutor(max_workers=2)
+[Scheduler] 并发完成：实际 0.304s，若逐个执行约需 0.605s
+[观察] call_config_s2_1 -> [app]
+name = tiny-claw-ta
+debug = true
+max_retry = 3
+
+[report]
+term = 2026-2027-1
+course = AI-agent-basics
+
+[观察] call_config_s2_2 -> """助教用来检查配置是否生效的小脚本。"""
+import configparser
+
+cfg = configparser.ConfigParser()
+cfg.read("config.ini", encoding="utf-8")
+debug = cfg.getboolean("app", "debug")
+
+print("check.py: config.ini 读取成功")
+print(f"check.py: app.debug = {debug}")
+if debug:
+    print("check.py: 注意，debug 仍处于开启状态")
+else:
+    print("check.py: 配置校验通过，debug 已关闭")
+
+========== Turn 2 ==========
+[思考] [思考] 已确认原文件里是 debug = true，用 edit_file 做局部替换，避免整文件重写。本轮含写操作，调度器会串行执行。
+[行动] 模型请求 1 个工具调用
+[Scheduler] 本轮 1 个调用（只读 0 / 涉写 1）=> 判定【串行】
+            1) edit_file  [涉写] args={'path': 'config.ini', 'old_text': 'debug = true', 'new_text': 'debug = false'}
+[Scheduler] 检测到写操作，按模型给出的顺序逐个执行（禁止并发）
+[Scheduler] 串行完成：耗时 0.001s
+[观察] call_config_s3_1 -> ✅ 成功修改文件: config.ini
+========== Turn 3 ==========
+[思考] [思考] 配置已改好，运行 check.py 检查程序能否跑通。bash 属于涉写工具，本轮串行。
+[行动] 模型请求 1 个工具调用
+[Scheduler] 本轮 1 个调用（只读 0 / 涉写 1）=> 判定【串行】
+            1) bash       [涉写] args={'command': 'python check.py'}
+[Scheduler] 检测到写操作，按模型给出的顺序逐个执行（禁止并发）
+[Scheduler] 串行完成：耗时 0.100s
+[观察-错误] call_config_s4_1 -> Error executing bash: TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'
+========== Turn 4 ==========
+[思考] [思考] bash 执行脚本失败了，错误信息已由 Registry 回传给我。我不重复同一条命令，改用 read_file 直接核对 config.ini 的真实内容。
+[行动] 模型请求 1 个工具调用
+[Scheduler] 本轮 1 个调用（只读 1 / 涉写 0）=> 判定【单调用】
+            1) read_file  [只读] args={'path': 'config.ini'}
+[Scheduler] 单调用完成：耗时 0.300s
+[观察] call_config_s5_1 -> [app]
+name = tiny-claw-ta
+debug = false
+max_retry = 3
+
+[report]
+term = 2026-2027-1
+course = AI-agent-basics
+
+========== Turn 5 ==========
+[最终回答] 脚本执行环境异常，我按错误提示改用 read_file 核对，确认 config.ini 已正确改为 debug = false，修改生效。 整个过程没有因为工具报错而退出。
+[Engine] 模型未再请求工具，任务完成。
+
+[stderr]
+Exception in thread Thread-1 (_readerthread):
+Traceback (most recent call last):
+  File "D:\sw\Anaconda\Lib\threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "D:\sw\Anaconda\Lib\threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\sw\Anaconda\Lib\subprocess.py", line 1614, in _readerthread
+    buffer.append(fh.read())
+                  ~~~~~~~^^
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xad in position 109: illegal multibyte sequence
+
+
+======================== 附：Registry 异常兜底验证 ========================
+=== Registry 异常兜底验证（4 个用例）===
+① 读取不存在的文件 | read_file({'path': 'no_such_file.log'})
+   is_error = True
+   回传给模型的 output = Error executing read_file: RuntimeError: 读取文件失败，请确认路径是否正确: [Errno 2] No such file or directory: 'D:\\work\\python\\yuan\\py-tiny-claw-期中作业\\py-tiny-claw\\workspace\\no_such_file.log'
+② edit_file 找不到 old_text | edit_file({'path': 'config.ini', 'old_text': '这段文本根本不存在', 'new_text': 'x'})
+   is_error = True
+   回传给模型的 output = Error executing edit_file: RuntimeError: 在文件中未找到 old_text，请检查内容和缩进
+③ 正常命令作对照 | bash({'command': 'echo tiny-claw-ok'})
+   is_error = False
+   回传给模型的 output = tiny-claw-ok
+④ 调用未注册的工具 | not_a_tool({'x': 1})
+   is_error = True
+   回传给模型的 output = Error: 系统中不存在名为 'not_a_tool' 的工具。可用工具：['read_file', 'write_file', 'edit_file', 'bash']
+=== 结论：Registry 全程未抛出异常，引擎可继续把错误交给模型自纠错 ===

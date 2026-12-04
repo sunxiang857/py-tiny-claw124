@@ -1,0 +1,30 @@
+2026/12/01 10:31:14 📂 工作目录：D:\work\python\yuan\py-tiny-claw-\py-tiny-claw\workspace
+2026/12/01 10:31:14 🤖 模型：deepseek-chat（DeepSeek / OpenAI 兼容协议）
+💻 终端模式已启动，输入你的问题（输入 exit 退出）
+
+👤 你: [🛠️ 调用工具] read_file
+    参数: {"path": "README.md"}
+[✅ 执行成功] read_file
+
+🤖 Agent 回复:
+README.md 是 `py-tiny-claw` 项目的说明文档，主要内容如下：
+
+**项目定位**：一个小而完整的命令行编程智能体（Agent Harness），从零手写、逐章演进。
+
+**核心能力**
+- 在终端用自然语言下达任务，模型自行决定调用哪个工具；
+- 内置四个基础工具：`read_file` / `write_file` / `edit_file` / `bash`；
+- 所有文件操作锁定在 `workspace/` 目录内，防止误改项目外文件；
+- 支持两种汇报方式：终端（`TerminalReporter`）和飞书机器人（`FeishuReporter`）。
+
+**目录结构**：入口 `cmd/claw/main.py`；`internal/engine/loop.py` 是核心循环（慢思考 → ReAct → 汇报）；另有 `reporter.py`、`terminal_reporter.py`、`feishu/bot.py`、`provider/openai.py`（DeepSeek OpenAI 兼容适配器）、`tools/`（四工具 + 注册中心）、`schema/message.py`（Message / ToolCall 数据结构）。
+
+**快速开始**：先 `pip install -r requirements.txt`，再 `export DEEPSEEK_API_KEY=...`，然后 `python cmd/claw/main.py`。要连飞书则需额外设置 `FEISHU_APP_ID`、`FEISHU_APP_SECRET`，并把 `main.py` 里的 `RUN_MODE` 改成 `"feishu"`。
+
+**三个设计要点**
+1. 工具与引擎解耦：引擎只依赖 Registry 暴露的 `get_available_tools / is_read_only / execute`；
+2. 只读并发、涉写串行：同一轮里多个 `read_file` 并发，写操作严格按模型给出的顺序执行；
+3. 干活与汇报解耦：引擎在关键时刻通知 `Reporter`，发到哪里由 Reporter 决定，换汇报方式不必改引擎。
+
+
+👤 你: 👋 已退出终端模式。
